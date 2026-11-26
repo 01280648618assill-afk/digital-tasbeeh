@@ -1,0 +1,106 @@
+<!-- 
+Online HTML, CSS and JavaScript editor to run code online.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سبحة الرحمة</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #092c25;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+.container {
+  max-width: 430px;
+  margin: 20px auto;
+  padding: 25px 18px;
+  background: #12483b;
+  border: 2px solid #d8b45a;
+  border-radius: 25px;
+}
+h1 { color: #e6c568; }
+p { line-height: 2; }
+#count {
+  font-size: 60px;
+  color: #e6c568;
+  margin: 20px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 7px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 19px;
+  cursor: pointer;
+  background: #d8b45a;
+  color: #092c25;
+}
+.reset {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+.dua {
+  color: #f4e4b0;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>سبحة الرحمة 🤍</h1>
+
+<p>اذكروا الله، ولا تنسوا صفاء أسعد رفاعي من دعائكم.</p>
+
+<div id="count">0</div>
+
+<button onclick="tasbeeh()">سبحان الله</button>
+<button onclick="tasbeeh()">الحمد لله</button>
+<button onclick="tasbeeh()">الله أكبر</button>
+<button onclick="tasbeeh()">لا إله إلا الله</button>
+<button onclick="tasbeeh()">أستغفر الله</button>
+
+<p>الذكر مفتوح دون عدد محدد</p>
+
+<button class="reset" onclick="resetCount()">تصفير العداد</button>
+
+<div class="dua">
+<p>
+اللهم اغفر لها وارحمها، وعافها واعفُ عنها،
+وأكرم نُزلها، ووسّع مُدخلها،
+ونوّر قبرها، واجعل قبرها روضة من رياض الجنة.
+</p>
+<p>لا تنسوا صفاء أسعد رفاعي من صالح دعائكم.</p>
+</div>
+
+</div>
+
+<script>
+let count = Number(localStorage.getItem("rahmaCount") || 0);
+
+document.getElementById("count").textContent = count;
+
+function tasbeeh() {
+  count++;
+  document.getElementById("count").textContent = count;
+  localStorage.setItem("rahmaCount", count);
+}
+
+function resetCount() {
+  count = 0;
+  document.getElementById("count").textContent = count;
+  localStorage.setItem("rahmaCount", 0);
+}
+</script>
+
+</body>
+</html>
